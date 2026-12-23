@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>만다라트</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#6b6b6b;--cell:#fff;--name:#efefef;--goal:#111;--on:#fff;--line:#d4d4d4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit;border-radius:0}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1000px;margin:auto;padding:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#w{container-type:inline-size;padding-bottom:0}
+#back{display:none;min-height:44px;font-weight:600}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;position:relative;padding:1px}
+.c{--b:var(--cell);--f:var(--ink);position:relative;aspect-ratio:1;background:var(--b);color:var(--f);box-shadow:0 0 0 1px var(--line);transition:background .2s,color .2s}
+.c.n{--b:var(--name)}.c.goal,.c.d{--b:#111;--f:#fff}
+.t{position:absolute;inset:0;width:100%;padding:9%;text-align:left;display:flex;align-items:flex-start;font-size:clamp(11px,1.36cqw,13.5px);line-height:1.36;letter-spacing:-.02em}
+.t:focus-visible{outline-offset:-2px}
+.t span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere}
+.n .t,.goal .t{align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:clamp(13px,1.75cqw,17px)}
+.goal .t{font-size:clamp(11px,1.45cqw,14.5px)}
+.o{position:absolute;right:0;bottom:0;width:36px;height:36px;display:none;color:inherit;place-items:center}
+.o::before{content:"";width:16px;height:16px;border:1.5px solid;border-radius:50%;opacity:.28}
+.o:hover::before{opacity:1}
+.d .o::before{opacity:1;border:0;background:var(--f)}
+.d .o::after{content:"";position:absolute;width:7px;height:4px;border:solid var(--b);border-width:0 0 1.6px 1.6px;transform:translateY(-1px) rotate(-45deg)}
+.z{display:none}
+@media (hover:hover){.c:hover{box-shadow:0 0 0 1px var(--ink);z-index:1}}
+@container (min-width:860px){.o{display:grid}}
+@container (min-width:620px) and (max-width:859px){.d .o{display:grid;width:22px;height:22px}}
+@container (max-width:619px){
+ .g{gap:6px}.k{gap:1px}
+ .z{display:block;position:absolute;inset:0;z-index:2}
+ .in:not(.zoom) .c:not(.n):not(.goal) .t span{display:none}
+ .in:not(.zoom) .t{padding:0;letter-spacing:-.04em}
+}
+.zoom .g{display:block}
+.zoom .k{display:none}.zoom .k.on{display:grid;gap:3px}
+.zoom .z{display:none!important}.zoom .o{display:grid;width:44px;height:44px}
+.zoom .t{font-size:14px}.zoom .n .t{font-size:18px}.zoom .goal .t{font-size:15px}
+.zoom #back{display:block}</style>
+<main class="wrap"><section id="w" aria-label="만다라트 81칸">
+<div class="in" id="in">
+<button id="back">← 전체 보기</button>
+<div class="g" id="g"></div>
+</div>
+</section></main>
+
+<style>
+dialog{width:min(380px,calc(100vw - 32px));border:0;padding:24px;background:var(--bg);color:var(--ink);box-shadow:0 12px 48px #0003}
+dialog::backdrop{background:#0005}
+dialog small{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+dialog textarea,dialog input{display:block;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 0;outline-offset:4px}
+dialog textarea{font-size:21px;font-weight:700;line-height:1.35;letter-spacing:-.02em;resize:none;field-sizing:content}
+dialog textarea::placeholder{color:#b5b5b5}
+dialog label{display:block;font-size:14px;color:var(--soft);margin-top:20px}
+dialog input{font-size:16px;color:var(--ink);min-height:44px}
+.sw{display:flex;flex-wrap:wrap;gap:2px;margin-left:-8px}
+.sw button,.sw label{position:relative;width:40px;height:44px;margin:0;display:grid;place-items:center;cursor:pointer}
+.sw i{width:24px;height:24px;border-radius:50%;background:var(--s);box-shadow:inset 0 0 0 1px #0002}
+.sw [data-c=""] i{background:linear-gradient(135deg,#fff 47%,#999 47% 53%,#fff 53%);box-shadow:inset 0 0 0 1px #999}
+.sw .free i{background:conic-gradient(#e8b3c9,#f3dd9a,#bfd8b8,#a8cad5,#b8b2d8,#e8b3c9)}
+.sw .sel i{outline:2px solid var(--ink);outline-offset:3px}
+.sw input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;padding:0}
+.sw label:focus-within{outline:2px solid var(--ink)}
+.cl{font-size:14px;color:var(--soft);margin:20px 0 0}
+#done{width:100%;min-height:50px;margin-top:24px;background:var(--goal);color:var(--on);font-weight:600}
+#done:disabled{opacity:.25;cursor:default}
+#done.off{background:var(--name);color:var(--ink)}
+.row{display:flex;justify-content:space-between;margin-top:8px}#close{margin-left:auto}.row button{min-height:44px;color:var(--soft);font-size:14px}
+[hidden]{display:none!important}
+</style>
+<dialog id="ed" aria-labelledby="where">
+<small id="where"></small>
+<textarea id="title" rows="2" maxlength="40" aria-label="내용"></textarea>
+<p class="cl">칸 색</p><div class="sw" id="sw2" role="group" aria-label="칸 색"></div>
+<button id="done"></button>
+<div class="row"><button id="orig">지우기</button><button id="close">닫기</button></div>
+</dialog>
+
+<script>
+{
+/* 1. 원본 템플릿: 구매자가 무엇을 고쳐도 바뀌지 않는다 */
+const TEMPLATE=Object.freeze({goal:'입력',...Object.fromEntries([...Array(8)].map((_,i)=>['a'+i,'목표'])),...Object.fromEntries([...Array(64)].map((_,i)=>['t'+i,'']))});
+
+/* 2. 구매자 내용: 적은 내용(text), 체크(done), 칸 색(color)만 따로 저장한다.
+      실제 판매용에서는 load/save를 구매자의 노션 데이터베이스 연결로 바꾼다. */
+const mk=(ids,text={},memo={})=>({text,memo,color:{},done:Object.fromEntries(ids.map(i=>['t'+(i-1),1]))});
+const SAMPLE={
+ b1:()=>mk([])};
+const mem={};
+const load=b=>{if(mem[b])return mem[b];try{const s=JSON.parse(localStorage.getItem('mandalart-blank-'+b));if(s&&s.done)return mem[b]={text:{},memo:{},color:{},...s}}catch{}return mem[b]=SAMPLE[b]()};
+const save=b=>{try{localStorage.setItem('mandalart-blank-'+b,JSON.stringify(mem[b]))}catch{}};
+
+let mode='b1',zoom=-1,cur=null;
+const $=i=>document.getElementById(i),ro=()=>mode==='tpl'||mode==='full';
+const FULL=mk([...Array(64)].map((_,i)=>i+1)),NONE=mk([]);
+const st=()=>mode==='tpl'?NONE:mode==='full'?FULL:load(mode);
+const txt=id=>st().text[id]||TEMPLATE[id];
+const areaDone=a=>[...Array(8)].every((_,i)=>st().done['t'+(a*8+i)]);
+const isDone=id=>id[0]==='a'?areaDone(+id[1]):!!st().done[id];
+
+/* 3. 화면 */
+const cells=[];
+$('g').innerHTML=[...Array(9)].map((_,b)=>{
+ const a=b<4?b:b-1;
+ return `<div class="k" data-b="${b}">`+[...Array(9)].map((_,i)=>{
+  const j=i<4?i:i-1,id=b===4?(i===4?'goal':'a'+j):i===4?'a'+a:'t'+(a*8+j);
+  const r=(b/3|0)*3+(i/3|0),c=b%3*3+i%3;cells.push([r,c,id]);
+  return `<div class="c ${id==='goal'?'goal':id[0]==='a'?'n':''}" data-id="${id}" data-r="${r}" data-c="${c}"><button class="t" tabindex="${r===0&&c===0?0:-1}"><span></span></button>${id[0]==='t'?'<button class="o" tabindex="-1"></button>':''}</div>`}).join('')+`<button class="z"></button></div>`}).join('');
+const els=[...document.querySelectorAll('.c')];
+const light=h=>{const[a,b,c]=[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*a+.7152*b+.0722*c>.18};
+/* 칸 색: 빈 값은 기본 흑백 */
+const COLORS=[['','기본'],['#111111','검정'],['#8c8c8c','회색'],['#dcdcdc','연회색'],['#f9e3ec','연분홍'],['#e8b3c9','분홍'],['#f3dd9a','노랑'],['#bfd8b8','초록'],['#a8cad5','하늘'],['#b8b2d8','보라']];
+let free='#ff7a59';
+const sw=(el,v,pick)=>{const own=!COLORS.some(c=>c[0]===v);if(own)free=v;
+ el.innerHTML=COLORS.map(c=>`<button data-c="${c[0]}" class="${c[0]===v?'sel':''}" aria-pressed="${c[0]===v}" aria-label="${c[1]}" title="${c[1]}" style="--s:${c[0]||'#fff'}"><i></i></button>`).join('')+`<label class="free ${own?'sel':''}" title="직접 고르기"><i ${own?`style="background:${v}"`:''}></i><input type="color" aria-label="색 직접 고르기" value="${free}"></label>`;
+ el.onclick=e=>{const b=e.target.closest('button');if(b){pick(b.dataset.c);sw(el,b.dataset.c,pick);el.querySelector('.sel').focus()}};
+ const f=el.querySelector('input');f.oninput=()=>{pick(f.value);const i=f.previousElementSibling;i.style.background=f.value;el.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));f.parentNode.classList.add('sel')};f.onclick=()=>pick(f.value)};
+const setColor=(id,v)=>{const s=st();v?s.color[id]=v:delete s.color[id];save(mode);draw()};
+function draw(){
+ const s=st();
+ els.forEach(e=>{const id=e.dataset.id,d=id[0]==='t'&&isDone(id),t=txt(id);
+  const k=s.color[id];e.style.cssText=k?`--b:${k};--f:${light(k)?'#111':'#fff'}`:'';
+  e.classList.toggle('d',d);const b=e.firstChild;b.firstChild.textContent=t;b.setAttribute('aria-label',(t||'빈 칸')+(d?', 했어요':''));
+  const o=e.querySelector('.o');if(o){o.hidden=!t;o.setAttribute('aria-label',t+' 체크하기')}});
+ document.querySelectorAll('.k').forEach((k,b)=>{k.classList.toggle('on',b===zoom);k.lastChild.setAttribute('aria-label',(b===4?'한가운데':txt('a'+(b<4?b:b-1)))+' 크게 보기')});
+ $('in').className='in'+(zoom>=0?' zoom':'');
+}
+function toggle(id){const s=st();s.done[id]?delete s.done[id]:s.done[id]=1;save(mode);draw()}
+function open(id){if(ro())return;cur=id;const task=id[0]==='t';
+ $('where').textContent=id==='goal'?'가운데':task?txt('a'+(+id.slice(1)>>3)):'목표';
+ $('title').value=st().text[id]||'';$('title').placeholder=TEMPLATE[id]||'할 일';$('done').hidden=!task;sync();$('ed').showModal();sw($('sw2'),st().color[id]||'',v=>setColor(cur,v));$('title').focus()}
+function sync(){const d=st().done[cur];$('done').textContent=d?'체크 해제하기':'했어요';$('done').className=d?'off':'';$('done').disabled=!d&&!st().text[cur];$('orig').hidden=!st().text[cur]}
+$('g').addEventListener('click',e=>{const z=e.target.closest('.z');if(z){zoom=+z.parentNode.dataset.b;return draw()}
+ const c=e.target.closest('.c');if(!c)return;e.target.closest('.o')?toggle(c.dataset.id):open(c.dataset.id)});
+$('g').addEventListener('focusin',e=>{const t=e.target.closest('.t');if(t)els.forEach(c=>c.firstChild.tabIndex=c.firstChild===t?0:-1)});
+$('g').addEventListener('keydown',e=>{const c=e.target.closest('.c');if(!c)return;
+ const m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
+ if(m){e.preventDefault();els.find(x=>+x.dataset.r===+c.dataset.r+m[0]&&+x.dataset.c===+c.dataset.c+m[1])?.firstChild.focus()}
+ else if(e.key===' '&&txt(c.dataset.id)&&c.dataset.id[0]==='t'&&!ro()){e.preventDefault();toggle(c.dataset.id)}});
+$('back').onclick=()=>{zoom=-1;draw()};
+$('title').oninput=()=>{const v=$('title').value.replace(/\n/g,' ').trim(),s=st();v?s.text[cur]=v:delete s.text[cur];if(!v)delete s.done[cur];save(mode);sync();draw()};
+$('title').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('ed').close()}};
+$('orig').onclick=()=>{delete st().text[cur];$('title').value='';if(cur[0]==='t')delete st().done[cur];save(mode);sync();draw()};
+$('done').onclick=()=>{toggle(cur);$('ed').close()};
+$('close').onclick=()=>$('ed').close();
+$('ed').addEventListener('pointerdown',e=>{if(e.target===$('ed')){const r=$('ed').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('ed').close()}});
+draw();
+}
+</script>
+</body>
+</html>
